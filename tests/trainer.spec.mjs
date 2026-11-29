@@ -8,7 +8,9 @@ test.describe(`${target.name} : dresseur de test`, () => {
 
   test("l'espace dresseur s'affiche", async ({ page }) => {
     await expect(page.locator('#trainer-sidebar')).toBeVisible();
-    await expect(page.locator('a[href$="/connect/logout"]').first()).toBeAttached();
+    // A POST form since the CSRF protection of the logout, still a link on older versions
+    const logout = page.locator('form[action$="/connect/logout"] button, a[href$="/connect/logout"]');
+    await expect(logout.first()).toBeAttached();
   });
 
   test('le hub est celui du dresseur', async ({ page }) => {
