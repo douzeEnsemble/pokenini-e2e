@@ -83,7 +83,7 @@ export function startMockSite({ breaks = [] } = {}) {
 
   const page = (body, { session, webVersion = VERSIONS.web, extra = '' }) => `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><title>Pokénini</title></head><body>
-<nav>${session ? `<a href="/fr/connect/logout">Déconnexion</a>${NAV_GAMES}` : '<a href="/fr/connect">Connexion</a>'}</nav>
+<nav>${session ? `<form method="post" action="/fr/connect/logout"><button type="submit">Déconnexion</button></form>${NAV_GAMES}` : '<a href="/fr/connect">Connexion</a>'}</nav>
 <main>${body}</main>
 <footer><p id="copyright" title="Version ${webVersion}">©</p></footer>
 ${extra}<script>${SCRIPT}</script>
